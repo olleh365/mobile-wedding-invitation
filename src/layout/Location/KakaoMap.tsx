@@ -3,10 +3,10 @@ import data from 'data.json';
 
 const KakaoMap = () => {
   const { lat, lon } = data.mapInfo;
-  
+
   const [error] = useKakaoLoader({
     appkey: import.meta.env.VITE_APP_KAKAOMAP_JAVASCRIPT_KEY,
-    libraries: ['services', 'clusterer']
+    libraries: ['services', 'clusterer'],
   });
 
   if (error) {
@@ -14,11 +14,7 @@ const KakaoMap = () => {
   }
 
   return (
-    <Map 
-      center={{ lat, lng: lon }} 
-      style={{ width: '100%', height: '230px' }}
-      level={3}
-    >
+    <Map center={{ lat, lng: lon }} style={{ width: '100%', height: '230px' }} level={3}>
       <MapMarker position={{ lat, lng: lon }} />
     </Map>
   );
