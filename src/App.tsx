@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
 import { Heading1 } from '@/components/Text.tsx';
 import Wrapper from '@/components/Wrapper.tsx';
 import Account from '@/layout/Account/Account.tsx';
 import Container from '@/layout/Container.tsx';
-import FloatingBar from '@/layout/FloatingBar/FloatingBar.tsx';
+import BottomActionBar from '@/layout/BottomActionBar/BottomActionBar';
 import GalleryWrap from '@/layout/Gallery/GalleryWrap.tsx';
 import Guestbook from '@/layout/Guestbook/Guestbook.tsx';
 import Invitation from '@/layout/Invitation/Invitation.tsx';
@@ -11,29 +10,6 @@ import Location from '@/layout/Location/Location.tsx';
 import Main from '@/layout/Main/Main.tsx';
 
 function App() {
-  const [isVisible, setIsVisible] = useState(false);
-  const galleryRef = useRef(null);
-
-  useEffect(() => {
-    window.addEventListener('scroll', checkScrollPosition);
-    return () => {
-      window.removeEventListener('scroll', checkScrollPosition);
-    };
-  }, []);
-
-  const checkScrollPosition = () => {
-    if (galleryRef.current) {
-      const { offsetTop } = galleryRef.current;
-      const scrollPosition = window.scrollY;
-
-      if (scrollPosition >= offsetTop) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    }
-  };
-
   return (
     <Container>
       <Wrapper>
@@ -43,7 +19,7 @@ function App() {
         <Heading1>모시는 글</Heading1>
         <Invitation />
       </Wrapper>
-      <Wrapper ref={galleryRef}>
+      <Wrapper>
         <Heading1>Gallery</Heading1>
         <GalleryWrap />
       </Wrapper>
@@ -59,7 +35,7 @@ function App() {
         <Heading1>신랑 신부에게</Heading1>
         <Guestbook />
       </Wrapper>
-      <FloatingBar isVisible={isVisible} />
+      <BottomActionBar />
     </Container>
   );
 }

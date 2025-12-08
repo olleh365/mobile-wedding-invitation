@@ -22,13 +22,15 @@ const GalleryWrap = () => {
 
 export default GalleryWrap;
 
+// 모노크롬 스타일
 const ContentsWrap = styled.div`
-  margin: 30px 0;
+  margin: 20px 0;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
 `;
 
 const ImageMoreWrap = styled.div<{ isMoreView: boolean }>`
@@ -36,8 +38,9 @@ const ImageMoreWrap = styled.div<{ isMoreView: boolean }>`
   max-height: ${(props) =>
     props.isMoreView
       ? ''
-      : '60vh'}; /* isMoreView 상태가 true일 때는 높이 제한 없이, false일 때는 195px로 작게 보이도록 */
+      : '60vh'}; /* isMoreView 상태가 true일 때는 높이 제한 없이, false일 때는 작게 */
   overflow: hidden;
+  width: 100%;
 `;
 
 const WhiteGradientOverlay = styled.div`
@@ -47,15 +50,25 @@ const WhiteGradientOverlay = styled.div`
   width: 100%;
   height: 100%;
   background: linear-gradient(rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 90%);
+  pointer-events: none;
 `;
 
 const PlusButton = styled.div`
-  width: 100%;
+  font-family: 'NanumMyeongjo', serif;
+  width: auto;
   box-sizing: border-box;
-  padding: 6px 12px;
-  font-size: 1rem;
+  padding: 10px 40px;
+  font-size: 0.9rem;
   align-items: center;
-  border-radius: 4px;
-  border: 1px solid #dfdfdf;
+  border-radius: 0;
+  border: 1px solid #1a1a1a;
   cursor: pointer;
+  color: #1a1a1a;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
 `;

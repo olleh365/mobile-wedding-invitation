@@ -48,52 +48,84 @@ const CommentForm = () => {
   );
 };
 
+// 모노크롬 미니멀 폼 스타일
 const FormWrapper = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
   overflow: visible;
   align-items: center;
+  width: 90%;
+  max-width: 320px;
 `;
 
 const NameInput = styled.input`
   width: 100%;
   box-sizing: border-box;
-  border-radius: 4px;
-  padding: 4px;
-  font-size: 1rem;
+  border-radius: 0;
+  padding: 12px;
+  font-size: 0.9rem;
   line-height: 1;
   outline: none;
-  border: 1px solid #ccc;
-  font-family: inherit;
-  font-weight: 300;
+  border: 1px solid #e0e0e0;
+  font-family: 'NanumMyeongjo', serif;
+  font-weight: 400;
+
+  color: #1a1a1a;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: #999999;
+  }
+
+  &:focus {
+    border-color: #1a1a1a;
+  }
 `;
 
 const MessageInput = styled.textarea`
   width: 100%;
-  height: 100%;
+  height: 80px;
   box-sizing: border-box;
-  border-radius: 4px;
-  padding: 4px;
-  font-size: 1rem;
-  line-height: 1.5;
+  border-radius: 0;
+  padding: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
   outline: none;
-  border: 1px solid #ccc;
+  border: 1px solid #e0e0e0;
   resize: none;
-  font-family: inherit;
-  font-weight: 300;
+  font-family: 'NanumMyeongjo', serif;
+  font-weight: 400;
+  color: #1a1a1a;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: #999999;
+  }
+
+  &:focus {
+    border-color: #1a1a1a;
+  }
 `;
 
 const SubmitButton = styled.button`
   width: 100%;
-  padding: 6px 12px;
-  border-radius: 4px;
-  font-size: 1rem;
-  line-height: 1.5;
-  border: 1px solid lightgray;
-  background-color: white;
-  font-family: inherit;
-  font-weight: inherit;
-  color: inherit;
+  padding: 12px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  border: 1px solid #1a1a1a;
+  background-color: transparent;
+  font-family: 'NanumMyeongjo', serif;
+  font-weight: 400;
+  color: #1a1a1a;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
 `;
 export default CommentForm;

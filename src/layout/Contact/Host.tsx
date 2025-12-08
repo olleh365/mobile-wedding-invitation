@@ -39,37 +39,46 @@ const HostInfo = ({ person }: { person: BrideAndGroom }) => {
   );
 };
 
+// 모노크롬 스타일
 const HighlightedName = styled.span`
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: #4f4f4f;
+  font-family: 'NanumMyeongjo', serif;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #1a1a1a;
   margin-right: 5px;
+  letter-spacing: 0.1em;
 `;
 
 const HostContainer = styled.div`
-  gap: 8px;
-  font-family: HSSanTokki20-Regular, serif;
+  gap: 12px;
+  font-family: 'NanumMyeongjo', serif;
+  display: flex;
+  flex-direction: column;
 `;
 
 const HostDetails = styled.div`
-  padding: 0 55px;
+  padding: 0 40px;
   justify-content: center;
   white-space: nowrap;
   display: flex;
-  gap: 6px;
+  gap: 8px;
   text-align: center;
   align-items: center;
-  font-weight: 700;
+  font-weight: 400;
+  color: #666666;
+  font-size: 0.9rem;
 `;
 
 const RelationText = styled.div`
   font-style: normal;
-  line-height: 26px;
+  line-height: 1.6;
   width: 50px;
   display: flex;
   gap: 6px;
+  color: #999999;
 `;
 
 const Relation = styled.div`
   width: inherit;
+  color: #666666;
 `;

@@ -60,10 +60,11 @@ const AccountWrap = ({
   );
 };
 
+// 모노크롬 스타일
 const Wrapper = styled.div`
-  font-family: 'SUITE-Regular';
-  padding: 10px 0;
-  border-bottom: 1px solid #dfdfdf;
+  font-family: 'NanumMyeongjo', serif;
+  padding: 14px 0;
+  border-bottom: 1px solid #e0e0e0;
   &:last-of-type {
     margin-bottom: 0;
     border-bottom: none;
@@ -76,14 +77,19 @@ const Info = styled.div`
   height: inherit;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   margin: 5px 0;
 `;
+
 const Relation = styled.span`
-  color: #44484d;
+  color: #999999;
+  font-size: 0.85rem;
 `;
+
 const Name = styled.span`
-  font-size: 1rem
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  letter-spacing: 0.05em;
 `;
 
 const Details = styled.div`
@@ -92,32 +98,42 @@ const Details = styled.div`
   justify-content: space-between;
 `;
 
-const AccountInfo = styled.div``;
+const AccountInfo = styled.div`
+  font-size: 0.9rem;
+  color: #666666;
+`;
+
 const CopyButton = styled.button`
-  border: none;
-  border-radius: 5px;
-  padding: 0.1em 0.2em;
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  padding: 0.3em 0.5em;
   cursor: pointer;
   gap: 2px;
   outline: none;
   box-shadow: none;
-  background: white;
+  background: transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #1a1a1a;
+  }
 `;
 
 const AccountLinks = styled.div`
   display: flex;
   width: 100%;
-  gap: 2px;
+  gap: 8px;
+  margin-top: 8px;
 `;
 
 const AccountButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dfdfdf;
-  border-radius: 5px;
-  margin: 5px 0;
-  padding: 0 0.8em;
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0.4em 0.8em;
   width: inherit;
   font-size: 0.7rem;
   cursor: pointer;
@@ -126,7 +142,12 @@ const AccountButton = styled.button`
   text-decoration: none;
   outline: none;
   box-shadow: none;
-  background: white;
+  background: transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #1a1a1a;
+  }
 `.withComponent('a');
 
 const KakaopayImg = styled.img`

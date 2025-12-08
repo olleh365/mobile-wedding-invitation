@@ -1,34 +1,59 @@
+/* 모노크롬 미니멀 테마 */
+
+:root {
+  --color-black: #1a1a1a;
+  --color-white: #ffffff;
+  --color-gray-dark: #666666;
+  --color-gray-light: #999999;
+  --color-gray-border: #e0e0e0;
+  --font-serif: 'Nanum Myeongjo', Georgia, serif;
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
 body {
-  font-family: SUITE-Regular, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  line-height: 1.8;
   font-weight: 400;
-
-  color: rgba(255, 255, 255, 0.87);
-
+  color: var(--color-black);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
-
   text-align: center;
-  margin: 0 auto;
+  margin: 0;
   min-width: 280px;
-  display: flex;
-  justify-content: center;
-  background-color: #E0E7D9;
+  display: block;
+  background-color: var(--color-white);
+  letter-spacing: 0.02em;
 }
 
+html,
+body {
+  -webkit-overflow-scrolling: touch; /* iOS WebView에서 관성 스크롤 활성화 */
+  overscroll-behavior: none;
+}
+
+
 @font-face {
-  font-family: 'HSSanTokki20-Regular';
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2405@1.0/HSSanTokki20-Regular.woff2') format('woff2');
-  font-weight: normal;
+  font-family: 'SUITE-Regular';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2')
+    format('woff2');
+  font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'SUITE-Regular';
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2') format('woff2');
+  font-family: 'Pretendard';
+  src: url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff')
+    format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.nanum-myeongjo-regular {
+  font-family: 'Nanum Myeongjo', serif;
   font-weight: 400;
   font-style: normal;
 }

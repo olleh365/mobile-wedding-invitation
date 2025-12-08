@@ -19,7 +19,7 @@ const Accordion = ({ title, children }: IAccordionProps) => {
         <p>{title}</p>
 
         <span>
-          <ExpandMore fill="#e88ca6" />
+          <ExpandMore fill="#1a1a1a" />
         </span>
       </AccordionHeader>
 
@@ -30,11 +30,12 @@ const Accordion = ({ title, children }: IAccordionProps) => {
 
 export default Accordion;
 
+// 모노크롬 스타일 - 깔끔한 라인과 미니멀 디자인
 const AccordionWrapper = styled.div`
-  font-family: HSSanTokki20-Regular, serif;
-  border: 1px solid #e6ece1;
-  margin-bottom: 20px;
-  border-radius: 8px;
+  font-family: 'NanumMyeongjo', serif;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 12px;
+  border-radius: 0;
   overflow: hidden;
   transition: all 0.3s ease;
 `;
@@ -43,12 +44,21 @@ const AccordionHeader = styled.div<{ isActive: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #e6ece1;
-  padding: 0 15px;
+  background-color: ${(props) => (props.isActive ? '#f5f5f5' : '#fafafa')};
+  padding: 0 20px;
   cursor: pointer;
-  & > p {
-    color: #44484d;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
   }
+
+  & > p {
+    color: #1a1a1a;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+  }
+
   & > span {
     display: flex;
     align-items: center;
@@ -60,8 +70,9 @@ const AccordionHeader = styled.div<{ isActive: boolean }>`
 `;
 
 const AccordionContent = styled.div`
-  font-size: 14px;
+  font-size: 0.9rem;
   text-align: justify;
-  padding: 10px 20px;
+  padding: 16px 20px;
   background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
 `;
