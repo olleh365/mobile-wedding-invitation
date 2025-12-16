@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /guestbook/{guestName}/{fileType}/{fileName} {
+      // 파일 읽기: 항상 허용
+      allow read: if true;
+      
+      // 파일 쓰기: 조건 충족 시 허용
+      allow write: if
+        // 이미지 파일: 10MB 이하
+        (request.resource.contentType.matches('image/.*') 
+         && request.resource.size < 10 * 1024 * 1024)
+        ||
+        // 영상 파일: 100MB 이하
+        (request.resource.contentType.matches('video/.*') 
+         && request.resource.size < 100 * 1024 * 1024);
+      
+      // 참고: 업로드 기간 제한은 클라이언트에서 처리
+      // 서버 측 날짜 제한이 필요한 경우 아래 주석 해제
+      // 단, 테스트 시에는 비활성화 상태로 유지
+      // && request.time > timestamp.date(2026, 2, 1)
+      // && request.time < timestamp.date(2026, 2, 9);
+    }
+  }
+}

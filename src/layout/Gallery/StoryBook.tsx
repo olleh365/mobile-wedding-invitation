@@ -51,6 +51,21 @@ const StoryBook = ({ onComplete }: StoryBookProps) => {
     if (isStarted) {
       setFlipTrigger((prev) => prev + 1);
     }
+
+    // Check if last page is reached (cover + all photos = images.length + 1 pages, so last index is images.length)
+    // After flipping to last page, clicking again should transition to grid
+    if (bookRef.current) {
+      const pageFlip = bookRef.current.pageFlip();
+      if (pageFlip) {
+        const totalPages = pageFlip.getPageCount();
+        // If we've reached the last page
+        if (e.data >= totalPages - 1) {
+          setTimeout(() => {
+            onComplete();
+          }, 1000);
+        }
+      }
+    }
   };
 
   return (
@@ -80,8 +95,7 @@ const StoryBook = ({ onComplete }: StoryBookProps) => {
         useMouseEvents={true}
         swipeDistance={30}
         showPageCorners={true}
-        disableFlipByClick={false}
-      >
+        disableFlipByClick={false}>
         {/* Cover Page */}
         <PageCover backgroundImage={images[0].source}>
           <BookTitle>Story Book</BookTitle>
@@ -99,11 +113,6 @@ const StoryBook = ({ onComplete }: StoryBookProps) => {
             <PageNumber>- {index + 1} -</PageNumber>
           </Page>
         ))}
-
-        {/* End Page */}
-        <PageCover>
-          <BookTitle>The End</BookTitle>
-        </PageCover>
       </HTMLFlipBook>
     </BookWrapper>
   );

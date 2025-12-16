@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { useState, useRef, useEffect } from 'react';
 import data from 'data.json';
-import mainImg from '@/assets/images/05.jpg';
+import mainImg from '@/assets/images/00.webp';
 import DdayCounter from '@/components/DdayCounter';
 
 // 이름에 글자 사이 공백 추가하는 함수

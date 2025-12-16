@@ -22,5 +22,8 @@
         "headers": [{ "key": "Cache-Control", "value": "max-age=0, s-maxage=604800" }]
       }
     ]
+  },
+  "storage": {
+    "rules": "storage.rules"
   }
 }

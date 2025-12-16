@@ -1,32 +1,115 @@
 import { useState } from 'react';
 import styled from '@emotion/styled';
-// import { push, ref, serverTimestamp } from 'firebase/database';
-// import { realtimeDb } from '../../firebase.ts';
+import { push, ref, serverTimestamp } from 'firebase/database';
+import { realtimeDb } from '../../firebase.ts';
+import { useToast } from '@/components/Toast.tsx';
+import FileUploader from './FileUploader.tsx';
+import {
+  getUploadPeriodStatus,
+  uploadMultipleFiles,
+} from '@/utils/uploadUtils';
 
-// TODO: 방명록 기능 사용시, realtime db에 guestbook 추가
-// const guestbookRef = ref(realtimeDb, 'guestbook');
+const guestbookRef = ref(realtimeDb, 'guestbook');
 
 const CommentForm = () => {
   const [name, setName] = useState<string>('');
   const [message, setMessage] = useState<string>('');
+  const [imageFiles, setImageFiles] = useState<File[]>([]);
+  const [videoFiles, setVideoFiles] = useState<File[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const { showToast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleFilesChange = (images: File[], videos: File[]) => {
+    setImageFiles(images);
+    setVideoFiles(videos);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // 1. 이름, 메시지 필수 검증
     if (!name || !message) {
       alert('이름과 메시지를 채워주세요. 🥹');
-    } else {
-      e.preventDefault();
-      // TODO: 이름, 메시지, 생성시간, 작성날짜 저장.
-      // const guestbookMessage = {
-      //   sender: name,
-      //   message: message,
-      //   createdAt: serverTimestamp(),
-      //   date: new Date().toLocaleString(),
-      // };
-      // void push(guestbookRef, guestbookMessage);
-      //
-      // alert('메시지를 보냈습니다. 💌');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setUploadProgress(0);
+
+    try {
+      let imageUrls: string[] = [];
+      let videoUrls: string[] = [];
+      const hasFiles = imageFiles.length > 0 || videoFiles.length > 0;
+
+      // 2. 파일이 첨부된 경우 업로드 기간 검증
+      if (hasFiles) {
+        const periodStatus = getUploadPeriodStatus();
+        
+        if (!periodStatus.canUpload) {
+          // 파일은 업로드하지 않고, 토스트 메시지 표시
+          showToast(periodStatus.message!);
+        } else {
+          // 파일 업로드 진행
+          const totalFiles = imageFiles.length + videoFiles.length;
+          let completedFiles = 0;
+
+          const onFileComplete = () => {
+            completedFiles++;
+            setUploadProgress(Math.round((completedFiles / totalFiles) * 100));
+          };
+
+          // 이미지 업로드
+          if (imageFiles.length > 0) {
+            imageUrls = await uploadMultipleFiles(
+              imageFiles,
+              name,
+              undefined,
+              onFileComplete
+            );
+          }
+
+          // 영상 업로드
+          if (videoFiles.length > 0) {
+            videoUrls = await uploadMultipleFiles(
+              videoFiles,
+              name,
+              undefined,
+              onFileComplete
+            );
+          }
+        }
+      }
+
+      // 3. 메시지는 항상 저장
+      const guestbookMessage = {
+        sender: name,
+        message: message,
+        createdAt: serverTimestamp(),
+        date: new Date().toLocaleString('ko-KR'),
+        imageUrls: imageUrls.length > 0 ? imageUrls : null,
+        videoUrls: videoUrls.length > 0 ? videoUrls : null,
+      };
+
+      await push(guestbookRef, guestbookMessage);
+
+      showToast('메시지를 보냈습니다. 💌');
+      
+      // 폼 초기화
       setName('');
       setMessage('');
+      setImageFiles([]);
+      setVideoFiles([]);
+    } catch (error) {
+      console.error('Submit error:', error);
+      if (error instanceof Error) {
+        showToast(error.message);
+      } else {
+        showToast('메시지 전송에 실패했습니다. 다시 시도해주세요.');
+      }
+    } finally {
+      setIsSubmitting(false);
+      setUploadProgress(0);
     }
   };
 
@@ -37,13 +120,31 @@ const CommentForm = () => {
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
+        disabled={isSubmitting}
       />
       <MessageInput
         placeholder="메시지"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
+        disabled={isSubmitting}
       />
-      <SubmitButton type="submit">등록</SubmitButton>
+
+      <FileUploader
+        onFilesChange={handleFilesChange}
+        showToast={showToast}
+        disabled={isSubmitting}
+      />
+
+      {isSubmitting && uploadProgress > 0 && (
+        <ProgressWrapper>
+          <ProgressBar style={{ width: `${uploadProgress}%` }} />
+          <ProgressText>업로드 중... {uploadProgress}%</ProgressText>
+        </ProgressWrapper>
+      )}
+
+      <SubmitButton type="submit" disabled={isSubmitting}>
+        {isSubmitting ? '전송 중...' : '등록'}
+      </SubmitButton>
     </FormWrapper>
   );
 };
@@ -52,7 +153,7 @@ const CommentForm = () => {
 const FormWrapper = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   overflow: visible;
   align-items: center;
   width: 90%;
@@ -81,6 +182,11 @@ const NameInput = styled.input`
   &:focus {
     border-color: #1a1a1a;
   }
+
+  &:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+  }
 `;
 
 const MessageInput = styled.textarea`
@@ -106,6 +212,11 @@ const MessageInput = styled.textarea`
   &:focus {
     border-color: #1a1a1a;
   }
+
+  &:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+  }
 `;
 
 const SubmitButton = styled.button`
@@ -123,9 +234,41 @@ const SubmitButton = styled.button`
   letter-spacing: 0.1em;
   transition: all 0.2s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: #1a1a1a;
     color: #ffffff;
   }
+
+  &:disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+  }
 `;
+
+const ProgressWrapper = styled.div`
+  width: 100%;
+  position: relative;
+  height: 24px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+`;
+
+const ProgressBar = styled.div`
+  height: 100%;
+  background: linear-gradient(90deg, #1a1a1a, #333);
+  transition: width 0.3s ease;
+`;
+
+const ProgressText = styled.span`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  color: #666;
+  font-family: 'Nanum Myeongjo', serif;
+`;
+
 export default CommentForm;

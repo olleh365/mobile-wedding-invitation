@@ -57,7 +57,6 @@ const BottomActionBarWrapper = styled.nav`
   padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--color-gray-border);
   background: var(--color-white);
-  margin-bottom: 80px;
 `;
 
 const Icon = styled.svg`
