@@ -20,16 +20,18 @@ export default Host;
 const HostInfo = ({ person }: { person: BrideAndGroom }) => {
   return (
     <HostDetails>
-      {person.parents && (
-        <>
-          {person.parents.map((parent, index) => (
-            <React.Fragment key={index}>
-              {index > 0 && ' · '}
-              {parent.name}
-            </React.Fragment>
-          ))}
-        </>
-      )}
+      <Parents>
+        {person.parents && (
+          <>
+            {person.parents.map((parent, index) => (
+              <React.Fragment key={index}>
+                {index > 0 && ' · '}
+                {parent.name}
+              </React.Fragment>
+            ))}
+          </>
+        )}
+      </Parents>
       <RelationText>
         <div>의</div>
         <Relation>{person.relation}</Relation>
@@ -41,17 +43,19 @@ const HostInfo = ({ person }: { person: BrideAndGroom }) => {
 
 // 모노크롬 스타일
 const HighlightedName = styled.span`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-weight: 400;
   font-size: 1rem;
   color: #1a1a1a;
-  margin-right: 5px;
   letter-spacing: 0.1em;
+  width: 60px;
+  text-align: left;
+  display: inline-block;
 `;
 
 const HostContainer = styled.div`
   gap: 12px;
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   display: flex;
   flex-direction: column;
 `;
@@ -69,6 +73,12 @@ const HostDetails = styled.div`
   font-size: 0.9rem;
 `;
 
+const Parents = styled.div`
+  width: 110px;
+  text-align: right;
+  display: inline-block;
+`;
+
 const RelationText = styled.div`
   font-style: normal;
   line-height: 1.6;
@@ -76,6 +86,7 @@ const RelationText = styled.div`
   display: flex;
   gap: 6px;
   color: #999999;
+  justify-content: center;
 `;
 
 const Relation = styled.div`

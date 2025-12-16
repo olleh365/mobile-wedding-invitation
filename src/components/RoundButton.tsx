@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 
 // 모노크롬 미니멀 라운드 버튼
 const RoundButton = styled.button`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   padding: 0.6em 1.4em;
   border-radius: 0;
   border: 1px solid #e0e0e0;
@@ -15,6 +15,9 @@ const RoundButton = styled.button`
   background-color: transparent;
   letter-spacing: 0.03em;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
     border-color: #1a1a1a;

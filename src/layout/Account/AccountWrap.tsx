@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import Copy from '@/assets/icons/copy.svg?react';
 import kakaopay from '@/assets/icons/kakaopay.png?url';
 import toss from '@/assets/icons/toss.png?url';
+import { useToast } from '@/components/Toast.tsx';
 
 interface IAccountProps {
   name: string;
@@ -19,13 +20,15 @@ const AccountWrap = ({
   kakaopayAccount,
   tossAccount,
 }: IAccountProps) => {
+  const { showToast } = useToast();
+
   const handleCopy = () => {
     navigator.clipboard.writeText(account).then(
       () => {
-        alert('계좌번호가 복사되었습니다.😉😉');
+        showToast('계좌번호가 복사되었습니다.');
       },
       () => {
-        alert('계좌번호 복사에 실패했습니다.🥲🥲');
+        showToast('계좌번호 복사에 실패했습니다.');
       },
     );
   };
@@ -62,7 +65,7 @@ const AccountWrap = ({
 
 // 모노크롬 스타일
 const Wrapper = styled.div`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   padding: 14px 0;
   border-bottom: 1px solid #e0e0e0;
   &:last-of-type {

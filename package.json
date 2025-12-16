@@ -13,6 +13,7 @@
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "@types/navermaps": "^3.7.0",
+    "date-fns": "^4.1.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-import-resolver-typescript": "^3.6.1",
     "eslint-plugin-import": "^2.28.1",
@@ -23,7 +24,9 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-kakao-maps-sdk": "^1.2.0",
-    "react-photoswipe-gallery": "^2.2.7"
+    "react-pageflip": "^2.0.3",
+    "react-photoswipe-gallery": "^2.2.7",
+    "simple-icons": "^16.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.6",

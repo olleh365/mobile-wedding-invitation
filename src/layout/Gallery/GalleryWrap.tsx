@@ -1,9 +1,16 @@
 import { useState } from 'react';
 import styled from '@emotion/styled';
 import PhotoGallery from './PhotoGallery.tsx';
+import StoryBook from './StoryBook.tsx';
 
 const GalleryWrap = () => {
+  const [viewMode, setViewMode] = useState<'story' | 'grid'>('story');
   const [isMoreView, setIsMoreView] = useState(false);
+
+  const handleStoryComplete = () => {
+    setViewMode('grid');
+    setIsMoreView(false); // 그리드 뷰 초기 상태
+  };
 
   const onClickImageMoreViewButton = () => {
     setIsMoreView(!isMoreView);
@@ -11,11 +18,17 @@ const GalleryWrap = () => {
 
   return (
     <ContentsWrap>
-      <ImageMoreWrap isMoreView={isMoreView}>
-        {!isMoreView && <WhiteGradientOverlay />}
-        <PhotoGallery />
-      </ImageMoreWrap>
-      {!isMoreView && <PlusButton onClick={onClickImageMoreViewButton}>더보기</PlusButton>}
+      {viewMode === 'story' ? (
+        <StoryBook onComplete={handleStoryComplete} />
+      ) : (
+        <>
+          <ImageMoreWrap isMoreView={isMoreView}>
+            {!isMoreView && <WhiteGradientOverlay />}
+            <PhotoGallery />
+          </ImageMoreWrap>
+          {!isMoreView && <PlusButton onClick={onClickImageMoreViewButton}>더보기</PlusButton>}
+        </>
+      )}
     </ContentsWrap>
   );
 };
@@ -54,7 +67,7 @@ const WhiteGradientOverlay = styled.div`
 `;
 
 const PlusButton = styled.div`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   width: auto;
   box-sizing: border-box;
   padding: 10px 40px;

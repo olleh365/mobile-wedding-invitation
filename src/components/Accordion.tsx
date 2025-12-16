@@ -32,7 +32,7 @@ export default Accordion;
 
 // 모노크롬 스타일 - 깔끔한 라인과 미니멀 디자인
 const AccordionWrapper = styled.div`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   border: 1px solid #e0e0e0;
   margin-bottom: 12px;
   border-radius: 0;

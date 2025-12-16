@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useState, useRef, useEffect } from 'react';
 import data from 'data.json';
 import mainImg from '@/assets/images/05.jpg';
+import DdayCounter from '@/components/DdayCounter';
 
 // 이름에 글자 사이 공백 추가하는 함수
 const formatName = (name: string): string => {
@@ -131,6 +132,7 @@ const Main = () => {
 
       <MainImg src={mainImg} />
       <SubTitle>{greeting.eventDetail}</SubTitle>
+      <DdayCounter targetDate={new Date('2026-02-01T14:00:00')} />
     </div>
   );
 };
@@ -179,7 +181,7 @@ const NameDateRow = styled.div`
 
 // 이름 텍스트 - 모노크롬
 const NameText = styled.span`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 1rem;
   color: #1a1a1a;
   letter-spacing: 0.4em;
@@ -222,7 +224,7 @@ const MainImg = styled.img`
 `;
 
 const SubTitle = styled.p`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 0.9rem;
   color: #666666;
   line-height: 1.8;

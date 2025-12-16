@@ -68,7 +68,7 @@ const NameInput = styled.input`
   line-height: 1;
   outline: none;
   border: 1px solid #e0e0e0;
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-weight: 400;
 
   color: #1a1a1a;
@@ -94,7 +94,7 @@ const MessageInput = styled.textarea`
   outline: none;
   border: 1px solid #e0e0e0;
   resize: none;
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-weight: 400;
   color: #1a1a1a;
   transition: border-color 0.2s ease;
@@ -116,7 +116,7 @@ const SubmitButton = styled.button`
   line-height: 1;
   border: 1px solid #1a1a1a;
   background-color: transparent;
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-weight: 400;
   color: #1a1a1a;
   cursor: pointer;

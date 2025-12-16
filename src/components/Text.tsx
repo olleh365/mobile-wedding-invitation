@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 
 // 섹션 제목 - 모노크롬 미니멀 스타일
 export const Heading1 = styled.p`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 1.2rem;
   font-weight: 400;
   margin: 0;
@@ -23,7 +23,7 @@ export const Heading1 = styled.p`
 `;
 
 export const Heading2 = styled.p`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 1rem;
   margin: 10px;
   color: #1a1a1a;
@@ -32,7 +32,7 @@ export const Heading2 = styled.p`
 `;
 
 export const PointTitle = styled.p`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 0.9rem;
   line-height: 1.4;
   margin: 0;
@@ -42,7 +42,7 @@ export const PointTitle = styled.p`
 `;
 
 export const Paragraph = styled.p`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 0.95rem;
   line-height: 2.2;
   color: #1a1a1a;
@@ -51,7 +51,7 @@ export const Paragraph = styled.p`
 `;
 
 export const Caption = styled.p<{ textAlign?: string }>`
-  font-family: 'NanumMyeongjo', serif;
+  font-family: 'Nanum Myeongjo', serif;
   font-size: 0.9rem;
   font-weight: 400;
   color: #666666;
