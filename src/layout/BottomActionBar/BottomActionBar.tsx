@@ -55,7 +55,6 @@ const BottomActionBarWrapper = styled.nav`
   justify-content: center;
   gap: 8px;
   padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-gray-border);
   background: var(--color-white);
 `;
 

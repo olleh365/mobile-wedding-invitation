@@ -12,6 +12,8 @@ import Footer from '@/layout/Footer/Footer.tsx';
 import { AnimatedWrapper } from '@/components/AnimatedSection.tsx';
 import AnimatedTitle from '@/components/AnimatedTitle.tsx';
 import FloatingPetals from '@/components/FloatingPetals.tsx';
+import images from '@/layout/Gallery/Images.ts';
+import { useImagePreloader } from '@/hooks/useImagePreloader';
 
 // cubic-bezier 이징 (튜플 타입으로 정확히 지정)
 const smoothEase: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
@@ -44,18 +46,21 @@ const contentAnimation: Variants = {
 };
 
 function App() {
+  // 갤러리 이미지 프리로딩 (백그라운드)
+  const imageSources = images.map((img) => img.source);
+  useImagePreloader(imageSources);
+
   return (
     <ToastProvider>
       {/* 파티클 효과 (배경) */}
       <FloatingPetals />
-      
+
       <Container>
         {/* 메인 섹션 - 첫 화면은 바로 보이게 */}
         <AnimatedWrapper
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-        >
+          transition={{ duration: 1, ease: 'easeOut' }}>
           <Main />
         </AnimatedWrapper>
 
@@ -64,8 +69,7 @@ function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          variants={sectionAnimation}
-        >
+          variants={sectionAnimation}>
           <AnimatedTitle>모시는 글</AnimatedTitle>
           <motion.div variants={contentAnimation} style={{ width: '100%' }}>
             <Invitation />
@@ -77,8 +81,7 @@ function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          variants={sectionAnimation}
-        >
+          variants={sectionAnimation}>
           <AnimatedTitle>Gallery</AnimatedTitle>
           <motion.div variants={contentAnimation} style={{ width: '100%' }}>
             <GalleryWrap />
@@ -90,10 +93,11 @@ function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          variants={sectionAnimation}
-        >
+          variants={sectionAnimation}>
           <AnimatedTitle>오시는 길</AnimatedTitle>
-          <motion.div variants={contentAnimation} style={{ width: '100%' }}>
+          <motion.div
+            variants={contentAnimation}
+            style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
             <Location />
           </motion.div>
         </AnimatedWrapper>
@@ -103,8 +107,7 @@ function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          variants={sectionAnimation}
-        >
+          variants={sectionAnimation}>
           <AnimatedTitle>마음 전하실 곳</AnimatedTitle>
           <motion.div variants={contentAnimation} style={{ width: '100%' }}>
             <Account />
@@ -116,8 +119,7 @@ function App() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          variants={sectionAnimation}
-        >
+          variants={sectionAnimation}>
           <AnimatedTitle>신랑 신부에게</AnimatedTitle>
           <motion.div variants={contentAnimation} style={{ width: '100%' }}>
             <Guestbook />
@@ -139,7 +141,7 @@ function App() {
             transition: { duration: 0.8, ease: 'easeOut' },
           },
         }}
-      >
+        style={{ paddingBottom: 0 }}>
         <Footer />
       </AnimatedWrapper>
     </ToastProvider>

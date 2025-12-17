@@ -127,12 +127,13 @@ const BookWrapper = styled.div`
   justify-content: center;
   align-items: center;
   padding: 20px 0;
-  background-color: transparent; 
+  background-color: transparent;
 `;
 
 const PageCover = styled.div<{ backgroundImage?: string }>`
   background-color: #1a1a1a;
-  background-image: ${(props) => (props.backgroundImage ? `url(${props.backgroundImage})` : 'none')};
+  background-image: ${(props) =>
+    props.backgroundImage ? `url(${props.backgroundImage})` : 'none'};
   background-size: cover;
   background-position: center;
   color: #fff;
@@ -176,7 +177,7 @@ const OpenHint = styled.div`
   align-items: center;
   gap: 8px;
   letter-spacing: 0.1em;
-  
+
   &::before {
     content: '👆';
     font-size: 1.2rem;

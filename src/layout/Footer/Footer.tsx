@@ -17,6 +17,6 @@ const FooterWrapper = styled.footer`
   font-family: 'Satisfy', cursive;
   font-size: 1.3rem;
   color: #666;
-  background-color: #fafafa;
+  background-color: #ffffff;
   border-top: 1px solid #e0e0e0;
 `;
