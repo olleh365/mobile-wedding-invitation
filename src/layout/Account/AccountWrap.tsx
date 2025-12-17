@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import Copy from '@/assets/icons/copy.svg?react';
+import { Phone, Copy } from 'lucide-react';
 import kakaopay from '@/assets/icons/kakaopay.png?url';
 import toss from '@/assets/icons/toss.png?url';
 import { useToast } from '@/components/Toast.tsx';
@@ -9,6 +9,7 @@ interface IAccountProps {
   relation: string;
   bank: string;
   account: string;
+  phone?: string;
   kakaopayAccount?: string;
   tossAccount?: string;
 }
@@ -17,6 +18,7 @@ const AccountWrap = ({
   relation,
   bank,
   account,
+  phone,
   kakaopayAccount,
   tossAccount,
 }: IAccountProps) => {
@@ -33,18 +35,34 @@ const AccountWrap = ({
     );
   };
 
+  const handleCall = () => {
+    if (phone) {
+      window.location.href = `tel:${phone}`;
+    }
+  };
+
   return (
     <Wrapper>
-      <Info>
-        <Relation>{relation}</Relation>
-        <Name>{name}</Name>
-      </Info>
+      <InfoRow>
+        <Info>
+          <Relation>{relation}</Relation>
+          <Name>{name}</Name>
+        </Info>
+      </InfoRow>
+      {phone && (
+        <Details>
+          <PhoneInfo>{phone}</PhoneInfo>
+          <PhoneButton onClick={handleCall} aria-label="전화하기">
+            <Phone size={14} color="#888" />
+          </PhoneButton>
+        </Details>
+      )}
       <Details>
         <AccountInfo>
           {bank} {account}
         </AccountInfo>
-        <CopyButton onClick={handleCopy}>
-          <Copy fill="#dfdfdf" />
+        <CopyButton onClick={handleCopy} aria-label="계좌번호 복사">
+          <Copy size={14} color="#888" />
         </CopyButton>
       </Details>
       <AccountLinks>
@@ -66,7 +84,7 @@ const AccountWrap = ({
 // 모노크롬 스타일
 const Wrapper = styled.div`
   font-family: 'Nanum Myeongjo', serif;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid #e0e0e0;
   &:last-of-type {
     margin-bottom: 0;
@@ -76,12 +94,18 @@ const Wrapper = styled.div`
   flex-direction: column;
 `;
 
+const InfoRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+`;
+
 const Info = styled.div`
   height: inherit;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 5px 0;
 `;
 
 const Relation = styled.span`
@@ -95,10 +119,34 @@ const Name = styled.span`
   letter-spacing: 0.05em;
 `;
 
+const PhoneInfo = styled.div`
+  font-size: 0.9rem;
+  color: #666666;
+`;
+
+const PhoneButton = styled.button`
+  border: 1px solid #e0e0e0;
+  padding: 6px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    border-color: #1a1a1a;
+    background: #f8f8f8;
+  }
+`;
+
 const Details = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
 `;
 
 const AccountInfo = styled.div`
@@ -109,13 +157,16 @@ const AccountInfo = styled.div`
 const CopyButton = styled.button`
   border: 1px solid #e0e0e0;
   border-radius: 0;
-  padding: 0.3em 0.5em;
+  padding: 6px;
   cursor: pointer;
   gap: 2px;
   outline: none;
   box-shadow: none;
   background: transparent;
   transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
     border-color: #1a1a1a;

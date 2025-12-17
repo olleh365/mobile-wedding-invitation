@@ -23,6 +23,7 @@ const Account = () => {
                   relation={account.relation}
                   bank={account.bank}
                   account={account.account}
+                  phone={account.phone}
                   kakaopayAccount={account.kakaopayAccount}
                   tossAccount={account.tossAccount}
                 />

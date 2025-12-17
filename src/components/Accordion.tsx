@@ -188,7 +188,7 @@ const ContentWrapper = styled(motion.div)`
 const AccordionContent = styled(motion.div)`
   font-size: 0.9rem;
   text-align: justify;
-  padding: 16px 20px;
+  padding: 0px 20px;
   background-color: #ffffff;
   border-top: 1px solid #e0e0e0;
 `;

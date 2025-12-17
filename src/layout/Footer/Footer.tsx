@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 const Footer = () => {
   return (
     <FooterWrapper>
-      Made with  by Junwoo & Jungeun
+      Made with  by Junwoo & Jeongeun
     </FooterWrapper>
   );
 };

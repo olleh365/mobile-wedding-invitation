@@ -42,6 +42,7 @@
           "relation": "신랑",
           "bank": "신한은행",
           "account": "110-449-815742",
+          "phone": "010-2243-6708",
           "kakaopayAccount": "",
           "tossAccount": ""
         },
@@ -49,13 +50,15 @@
           "name": "허 현",
           "relation": "아버지",
           "bank": "농협",
-          "account": "123-45-678901"
+          "account": "356-1339-7014-93",
+          "phone": "010-8588-6317"
         },
         {
           "name": "조계량",
           "relation": "어머니",
-          "bank": "농협",
-          "account": "123-45-678901"
+          "bank": "대구은행",
+          "account": "051-08-252090",
+          "phone": "010-8574-6708"
         }
       ]
     },
@@ -67,6 +70,7 @@
           "relation": "신부",
           "bank": "국민은행",
           "account": "1002-031-5005909",
+          "phone": "010-3295-6596",
           "kakaopayAccount": "",
           "tossAccount": ""
         },
@@ -74,13 +78,15 @@
           "name": "김경영",
           "relation": "아버지",
           "bank": "농협",
-          "account": "123-45-678901"
+          "account": "123-45-678901",
+          "phone": "000-0000-0000"
         },
         {
           "name": "김연우",
           "relation": "어머니",
           "bank": "농협",
-          "account": "123-45-678901"
+          "account": "123-45-678901",
+          "phone": "000-0000-0000"
         }
       ]
     }

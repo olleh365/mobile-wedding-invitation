@@ -13,9 +13,14 @@ const FloatingPetals = () => {
   useEffect(() => {
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
-    }).then(() => {
-      setInit(true);
-    });
+    })
+      .then(() => {
+        setInit(true);
+      })
+      .catch((error) => {
+        // 파티클 엔진 초기화 실패 시 조용히 무시 (핵심 기능이 아님)
+        console.warn('Particles engine failed to load:', error);
+      });
   }, []);
 
   const options: ISourceOptions = useMemo(

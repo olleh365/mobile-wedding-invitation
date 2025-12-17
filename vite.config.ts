@@ -7,7 +7,12 @@ import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    react(),
+    react({
+      jsxImportSource: '@emotion/react',
+      babel: {
+        plugins: ['@emotion/babel-plugin'],
+      },
+    }),
     tsconfigPaths(),
     svgr(),
     ViteImageOptimizer({

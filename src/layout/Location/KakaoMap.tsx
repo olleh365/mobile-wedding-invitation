@@ -6,7 +6,7 @@ import data from 'data.json';
 const KakaoMap = () => {
   const { lat, lon } = data.mapInfo;
 
-  const [, error] = useKakaoLoader({
+  const [loading, error] = useKakaoLoader({
     appkey: import.meta.env.VITE_APP_KAKAOMAP_JAVASCRIPT_KEY,
     libraries: ['services', 'clusterer'],
   });
@@ -15,7 +15,21 @@ const KakaoMap = () => {
   const [map, setMap] = useState<any>(null);
 
   if (error) {
-    return <div>카카오맵을 불러오는데 실패했습니다.</div>;
+    console.error('KakaoMap load error:', error);
+    return (
+      <MapPlaceholder>
+        <span>지도를 불러오지 못했습니다</span>
+        <RefreshLink onClick={() => window.location.reload()}>새로고침</RefreshLink>
+      </MapPlaceholder>
+    );
+  }
+
+  if (loading) {
+    return (
+      <MapPlaceholder>
+        <span>지도 로딩 중...</span>
+      </MapPlaceholder>
+    );
   }
 
   const zoomIn = () => map?.setLevel(map.getLevel() - 1);
@@ -95,4 +109,25 @@ const Divider = styled.div`
   height: 1px;
   background-color: #e2e2e2;
   margin: 0 auto;
+`;
+
+const MapPlaceholder = styled.div`
+  width: 100%;
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 0.9rem;
+  color: #666;
+  gap: 10px;
+`;
+
+const RefreshLink = styled.span`
+  color: #1a1a1a;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.8rem;
 `;

@@ -3,11 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/android-chrome-1024x1024.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>준우와 정은, 결혼합니다</title>
   <meta name="description" content="2026년 2월 1일 (일) 14:00 호텔수성 수성스퀘어 3층 피오니홀">
@@ -19,16 +18,20 @@
   <meta property="og:image" content="/thumbnail.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?
-    family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&
-    family=Nanum+Myeongjo&
-    family=Great+Vibes&
-    family=Satisfy&
-    display=swap" rel="stylesheet">
+  <!-- iOS 호환성을 위해 각 폰트를 개별 로드 -->
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div
+      style="display:flex;justify-content:center;align-items:center;height:100vh;font-family: 'Nanum Myeongjo', serif; color: #555; font-size: 0.95rem; letter-spacing: 0.05em;">
+      소중한 분들을 초대합니다
+    </div>
+  </div>
   <!-- Kakao JavaScript SDK -->
   <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.9/kakao.min.js"
     integrity="sha384-JpLApTkB8lPskhVMhT+m5Ln8aHlnS0bsIexhaak0jOhAkMYedQoVghPfSpjNi9K1"

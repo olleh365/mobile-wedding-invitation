@@ -100,7 +100,7 @@ const StoryBook = ({ onComplete }: StoryBookProps) => {
         <PageCover backgroundImage={images[0].source}>
           <BookTitle>Story Book</BookTitle>
           <BookSubtitle>The Wedding of</BookSubtitle>
-          <BookSubtitle>Junwoo & Jungeun</BookSubtitle>
+          <BookSubtitle>Junwoo & Jeongeun</BookSubtitle>
           {!isStarted && <OpenHint>Touch to Open</OpenHint>}
         </PageCover>
 
