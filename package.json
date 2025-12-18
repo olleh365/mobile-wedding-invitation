@@ -22,7 +22,6 @@
     "eslint-plugin-react": "^7.33.2",
     "firebase": "^10.14.1",
     "framer-motion": "^12.23.26",
-    "js-confetti": "^0.11.0",
     "lucide-react": "^0.561.0",
     "photoswipe": "^5.4.2",
     "react": "^18.2.0",
