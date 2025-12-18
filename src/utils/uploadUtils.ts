@@ -79,12 +79,12 @@ export const validateFileCount = (
 export const getUploadPeriodStatus = (): { canUpload: boolean; message?: string } => {
   const now = new Date();
 
-  // if (now < WEDDING_DATE) {
-  //   return {
-  //     canUpload: false,
-  //     message: '사진과 영상은 예식날부터 업로드 가능합니다',
-  //   };
-  // }
+  if (now < WEDDING_DATE) {
+    return {
+      canUpload: false,
+      message: '사진과 영상은 예식날부터 업로드 가능합니다',
+    };
+  }
 
   if (now > UPLOAD_END_DATE) {
     return {

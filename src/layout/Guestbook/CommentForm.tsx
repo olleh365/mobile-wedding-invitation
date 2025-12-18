@@ -30,7 +30,7 @@ const CommentForm = () => {
 
     // 1. 이름, 메시지 필수 검증
     if (!name || !message) {
-      alert('이름과 메시지를 채워주세요. 🥹');
+      showToast('이름과 메시지를 채워주세요.');
       return;
     }
 
@@ -221,6 +221,7 @@ const MessageInput = styled.textarea`
 
 const SubmitButton = styled.button`
   width: 100%;
+  margin-top: 12px;
   padding: 12px;
   border-radius: 0;
   font-size: 0.9rem;

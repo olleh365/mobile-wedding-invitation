@@ -177,7 +177,7 @@ const FileUploader = ({ onFilesChange, showToast, disabled = false }: FileUpload
           {imageFiles.map((filePreview) => (
             <PreviewItem key={filePreview.id}>
               <PreviewImage src={filePreview.preview} alt="preview" />
-              <RemoveButton onClick={() => removeFile(filePreview.id, false)}>
+              <RemoveButton type="button" onClick={() => removeFile(filePreview.id, false)}>
                 <X size={12} />
               </RemoveButton>
               <FileSizeLabel>{formatFileSize(filePreview.file.size)}</FileSizeLabel>
@@ -185,7 +185,7 @@ const FileUploader = ({ onFilesChange, showToast, disabled = false }: FileUpload
           ))}
 
           {imageFiles.length < MAX_IMAGES_PER_USER && (
-            <AddButton onClick={handleImageClick} disabled={disabled || !uploadPeriodStatus.canUpload}>
+            <AddButton type="button" onClick={handleImageClick} disabled={disabled}>
               <Plus size={20} />
             </AddButton>
           )}
@@ -215,7 +215,7 @@ const FileUploader = ({ onFilesChange, showToast, disabled = false }: FileUpload
           {videoFiles.map((filePreview) => (
             <PreviewItem key={filePreview.id} isVideo>
               <VideoPreview src={filePreview.preview} />
-              <RemoveButton onClick={() => removeFile(filePreview.id, true)}>
+              <RemoveButton type="button" onClick={() => removeFile(filePreview.id, true)}>
                 <X size={12} />
               </RemoveButton>
               <FileSizeLabel>{formatFileSize(filePreview.file.size)}</FileSizeLabel>
@@ -223,7 +223,7 @@ const FileUploader = ({ onFilesChange, showToast, disabled = false }: FileUpload
           ))}
 
           {videoFiles.length < MAX_VIDEOS_PER_USER && (
-            <AddButton onClick={handleVideoClick} disabled={disabled || !uploadPeriodStatus.canUpload}>
+            <AddButton type="button" onClick={handleVideoClick} disabled={disabled}>
               <Plus size={20} />
             </AddButton>
           )}
@@ -237,10 +237,6 @@ const FileUploader = ({ onFilesChange, showToast, disabled = false }: FileUpload
           onChange={(e) => handleFileSelect(e.target.files, true)}
         />
       </Section>
-
-      {!uploadPeriodStatus.canUpload && (
-        <PeriodNotice>{uploadPeriodStatus.message}</PeriodNotice>
-      )}
     </UploaderWrapper>
   );
 };
@@ -361,13 +357,4 @@ const AddButton = styled.button<{ disabled?: boolean }>`
 
 const HiddenInput = styled.input`
   display: none;
-`;
-
-const PeriodNotice = styled.div`
-  font-size: 0.75rem;
-  color: #e74c3c;
-  text-align: center;
-  padding: 8px;
-  background: #fdf2f2;
-  border-radius: 4px;
 `;

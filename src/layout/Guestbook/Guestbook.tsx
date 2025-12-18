@@ -21,6 +21,6 @@ const GuestBookWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 50px;
+  margin-bottom: 10px;
   align-items: center;
 `;

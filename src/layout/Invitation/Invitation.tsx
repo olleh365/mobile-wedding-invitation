@@ -56,7 +56,6 @@ const Invitation = () => {
 
   // 메시지를 줄 단위로 분리
   const messageLines = greeting.message.split('\n');
-  const eventDetailLines = greeting.eventDetail.split('\n');
 
   return (
     <InvitationWrapper
@@ -81,11 +80,9 @@ const Invitation = () => {
 
       {/* 예식 정보 */}
       <EventDetailContainer variants={lineVariants}>
-        {eventDetailLines.map((line, index) => (
-          <Caption key={index} textAlign={'center'}>
-            {line}
-          </Caption>
-        ))}
+        <Caption textAlign={'center'}>
+          {greeting.eventDetail}
+        </Caption>
       </EventDetailContainer>
 
       {/* 구글 캘린더 버튼 */}
@@ -129,6 +126,10 @@ const AnimatedLine = styled(motion.p)`
   letter-spacing: 0.02em;
   margin: 0;
   text-align: center;
+
+  @media (max-width: 420px) {
+    font-size: 0.85rem;
+  }
 `;
 
 const EventDetailContainer = styled(motion.div)`
