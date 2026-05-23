@@ -8,8 +8,7 @@ const Account = () => {
   return (
     <>
     <GuidanceMessage>
-        참석이 어려우신 분들을 위해 안내드립니다.
-        {'\n'}축하의 마음만으로도 충분히 감사드립니다.
+      축하의 마음만으로도 충분히 감사드립니다.
       </GuidanceMessage>
     <HostInfoWrapper>
       {hostInfo.map((host, hostIndex) => {
@@ -48,7 +47,7 @@ const HostInfoWrapper = styled.div`
 
 const GuidanceMessage = styled.p`
   font-family: 'Nanum Myeongjo', serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: #666;
   text-align: center;
   line-height: 1.8;

@@ -17,7 +17,7 @@ export default defineConfig({
     svgr(),
     ViteImageOptimizer({
       webp: {
-        quality: 90,
+        quality: 95,
       },
     }),
   ],

@@ -26,14 +26,14 @@ export const Heading2 = styled.p`
   font-family: 'Nanum Myeongjo', serif;
   font-size: 1rem;
   margin: 10px;
-  color: #1a1a1a;
+  color: #666666;
   letter-spacing: 0.1em;
   white-space: pre-line;
 `;
 
 export const PointTitle = styled.p`
   font-family: 'Nanum Myeongjo', serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.4;
   margin: 0;
   color: #1a1a1a;
